@@ -9,3 +9,6 @@ pandas
 
 # Notebooks
 jupyterlab
+
+# Tests
+pytest
