@@ -18,7 +18,18 @@ A full pedagogical explanation of the project (linear optics, Fock states, MMD l
 
 ## How to read this repository
 
-(include desc)
+- `docs/detailed_description.md`: the full explanation of the project, phase by phase (what we do, why, and the results). Start here.
+- `src/`: the code used by the notebooks.
+  - `data.py`: target distribution (two 2D gaussians) and latent noise.
+  - `models.py`: the photonic layer (`QuantumCircuit`), the hybrid generator (`Generator`) and a purely classical baseline (`ClassicalBaseline`).
+  - `losses.py`: the multi-scale MMD loss.
+  - `train.py`: training loop and multi-seed experiment runner.
+  - `metrics.py`: noise floor, test MMD, per-blob statistics, plots.
+- `notebooks/phase_1.ipynb`: narrative notebook of phase 1 (trains one model live, then reads the multi-seed results).
+- `scripts/run_phase1.py`: reproduces the multi-seed experiment and writes `results/phase1/results.json`.
+- `tests/`: unit tests, run them with `python -m pytest`.
+
+> Note on the repository name: the project started as a study of noise robustness (kept as an optional phase 4), then focused on the MZI vs tritter comparison.
 
 ## Installing the environment
 
